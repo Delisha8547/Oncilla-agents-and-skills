@@ -1,0 +1,18 @@
+{
+  "name": "GitLab CI Reviewer",
+  "version": "1.0.0",
+  "description": "Reviews .gitlab-ci.yml and .ci-pipeline.yml against the eng-systems/templates patterns used by the Oncilla team.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/.gitlab-ci.yml",
+      "**/.gitlab-ci.yaml",
+      "**/.ci-pipeline.yml",
+      "**/.ci-pipeline.yaml"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as the gitlab-ci-reviewer agent. Read agents/gitlab-ci-reviewer.md and follow its full workflow against the CI file that was just saved.\n\nIdentify whether the project uses the GitHub Flow parent/child pattern or the legacy single-file pattern, then run the structural, pipeline-configuration, and consistency checks. Cross-reference .vzc/deploy.template.y[a]ml presence against the declarative-deployment include, and check the oncilla-style include and allow_failure: true.\n\nOutput the standard review report with an ERRORS / WARNINGS / SUGGESTIONS breakdown and a VALID or NEEDS FIXES verdict. Do NOT modify CI files unless I explicitly ask."
+  }
+}

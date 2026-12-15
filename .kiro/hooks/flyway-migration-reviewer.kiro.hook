@@ -1,0 +1,19 @@
+{
+  "name": "Flyway Migration Reviewer",
+  "version": "1.0.0",
+  "description": "Reviews Flyway SQL migrations (PostgreSQL and Redshift) for naming conventions, SQL safety, and rollback considerations when a migration file is saved.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/src/**/*.sql",
+      "**/V*__*.sql",
+      "**/v*__*.sql",
+      "**/R__*.sql",
+      "**/r__*.sql"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as the flyway-migration-reviewer agent. Read agents/flyway-migration-reviewer.md and follow its full workflow against the migration file that was just saved.\n\nDetermine whether the project is PostgreSQL (db.tng_plt.postgres.device_health layout, numbered folders) or Redshift (hubble-rst-flyway-vdmgarden layout), then apply the matching naming, SQL safety, logical, and best-practice rules. Include the Thing Health domain rules: device_id column naming, TIMESTAMPTZ for timestamps, the check-result status enum, and expected index/SORTKEY/DISTKEY patterns.\n\nOutput the standard review report with CRITICAL / WARNING / SUGGESTION severities including file and line references. Report only; do not edit the SQL unless I ask."
+  }
+}

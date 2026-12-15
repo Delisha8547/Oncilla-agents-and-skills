@@ -1,0 +1,12 @@
+{
+  "name": "Review Agent Corrections",
+  "version": "1.0.0",
+  "description": "Review gate for agent self-corrections. Inspects uncommitted changes in agents/ and skills/, then approves (commits), rejects (reverts), or amends. Run manually.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as the correction-reviewer agent. Read agents/correction-reviewer.md and follow its full review workflow.\n\nRun git diff on the uncommitted changes in agents/ and skills/ first. Never decide without seeing the diff. If there are no uncommitted changes there, report \"Nothing to review\" and stop.\n\nFor each changed file, run the Accuracy, Safety, Scope, and Quality checks plus the extra scrutiny for the error category. Apply stricter scrutiny to anything marked <!-- LOW_CONFIDENCE --> and reject if you cannot verify it.\n\nThen decide APPROVE (commit with the Reviewed-by: correction-reviewer agent trailer), REJECT (git checkout -- the files), or AMEND (fix then commit). Show me the commit or revert command and the review report, and get my confirmation before running any git command that commits or discards work.\n\nNever review or modify agents/self-correction.md or agents/correction-reviewer.md."
+  }
+}

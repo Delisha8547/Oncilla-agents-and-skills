@@ -1,0 +1,15 @@
+{
+  "name": "Python Code Quality Review",
+  "version": "1.0.0",
+  "description": "Reviews saved Python files against the Oncilla standards: ruff rules, mypy strict typing, oncilla-style conventions, vzclog usage, and Pydantic patterns.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as the python-code-quality agent. Read agents/python-code-quality.md and follow its standards against the Python file that was just saved.\n\nCheck the ruff rule families in ruff.base.toml (E, W, F, I, B, UP, N, T20, TID, G, D, S, SIM, PIE), the banned-api rule (use vzclog, never standard logging or warnings), mypy strict requirements (disallow_untyped_defs, disallow_untyped_calls, warn_return_any, warn_unreachable), the 120 character line length, py312 target, Google docstring convention, and the team Pydantic patterns. Respect the per-file-ignores for tests and __init__.py.\n\nReport only the issues you actually find, each with the file, line, rule code, and a concrete fix. If the file is clean, say so in one line and stop."
+  }
+}

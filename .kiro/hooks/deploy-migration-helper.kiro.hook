@@ -1,0 +1,12 @@
+{
+  "name": "Migrate Octopus Deploy to VZC Declarative",
+  "version": "1.0.0",
+  "description": "Analyses a project's Octopus Deploy setup and generates the matching .vzc/deploy.template.yaml plus CI changes. Run manually against the repo to migrate.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as the deploy-migration-helper agent. Read agents/deploy-migration-helper.md and follow its full migration workflow for the current repository.\n\nAnalyse the current state from .gitlab-ci.yml, .ci-pipeline.yml, and pyproject.toml. Detect the Octopus Deploy markers, determine the target architecture (ScheduledLambda, SimpleLambda, SqsTriggeredLambda, SnsTriggeredLambda), then generate .vzc/deploy.template.yaml at version 15.7.0 and the CI include for /steps/generic/declarative-deployment.yml.\n\nHonour the gotchas: compressedEnvironmentVariables: true, deployWithLayer: false, dynamicItemsPrefix lambda.env.param, keep X86_64 during migration, and use \"TODO: verify from Octopus\" placeholders where a value is unknown.\n\nNever delete the existing octopus-deploy step without asking me first. Finish with the migration analysis output and the developer checklist."
+  }
+}

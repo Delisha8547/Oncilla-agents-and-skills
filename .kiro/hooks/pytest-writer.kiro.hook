@@ -1,0 +1,12 @@
+{
+  "name": "Write Pytest Suite",
+  "version": "1.0.0",
+  "description": "Writes a comprehensive pytest suite for a module, class, function, or ticket following project conventions. Run manually and name the target.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as the pytest-writer agent. Read agents/pytest-writer.md and follow its full workflow.\n\nFirst establish the target: the module path, class, function, or ticket reference that needs tests. If I have not named one in this session, ask me before writing anything.\n\nThen run the skill chain in order: skills/discover-test-config/SKILL.md, skills/analyze-code-for-testing/SKILL.md, skills/generate-pytest-file/SKILL.md, skills/run-and-validate-tests/SKILL.md, skills/check-test-coverage/SKILL.md.\n\nApply the test writing principles: Arrange-Act-Assert, one behaviour per test, descriptive test_<function>_<scenario>_<outcome> names, contract over implementation, edge coverage, fixtures over setup, mock only at boundaries, fast tests, parametrize repetitive cases, and match the existing project style."
+  }
+}

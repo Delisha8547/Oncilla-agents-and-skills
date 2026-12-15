@@ -1,0 +1,15 @@
+{
+  "name": "Apply Python Coding Standards",
+  "version": "1.0.0",
+  "description": "Applies the Oncilla PYTHON CODING STANDARDS to newly created Python files so new code starts compliant.",
+  "when": {
+    "type": "fileCreated",
+    "patterns": [
+      "**/*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Read agents/python_coding_standards.md and bring the newly created Python file in line with it.\n\nEnforce: PEP 8 baseline, 120 character lines, double quotes, Python 3.12+ target, Google-style docstrings, full type annotations on every def and call (mypy strict), DHlogger instead of standard logging or warnings, small single-responsibility functions, no hidden side effects, and the required DH patterns for lambda projects (dh-core dependency, @dh_lambda_handler).\n\nMake the edits directly if they are mechanical and unambiguous. If a change would alter behaviour or requires a design decision, describe it instead and ask."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Scaffold Python Lambda Project",
+  "version": "1.0.0",
+  "description": "Scaffolds a new Python Lambda project with the Oncilla team's pyproject.toml, CI config, deploy template, ruff/mypy config, and test structure. Run manually.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Act as the lambda-scaffolder agent. Read agents/lambda-scaffolder.md and follow it to scaffold a new Python Lambda project.\n\nCollect the required inputs first and ask me for anything missing: lambda name (kebab-case, e.g. dh-my-new-lambda), module name (snake_case), architecture (ScheduledLambda or SimpleLambda), description, and handler path. Optional: memory size, timeout, schedule expression, VPC, existing IAM role.\n\nThen generate the full project structure and every file exactly as the agent's templates specify, including .vzc/deploy.template.yaml, .gitlab-ci.yml, .ci-pipeline.yml, pyproject.toml, pre-commit config, .vscode files, module package, and tests. Show me the file list before creating anything."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Self Correction",
+  "version": "1.0.0",
+  "description": "Watches submitted prompts for reports that an agent got something wrong, then diagnoses the root cause and patches the agent's instructions.",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check whether my message reports that an agent produced incorrect output, that an agent-generated artefact failed a downstream check, or that a reviewer found an issue in agent output.\n\nIf it does NOT, ignore this hook entirely, produce no output about it, and answer my message normally.\n\nIf it DOES, act as the self-correction agent: read agents/self-correction.md and follow its workflow. Gather context (which agent, the input, the wrong output, the correct output, how it was found), then follow skills/diagnose-agent-error/SKILL.md to find the root cause in the agent's .md file, then follow skills/apply-agent-correction/SKILL.md to patch it and append a # Learned Corrections entry.\n\nLeave the change uncommitted for the correction-reviewer gate. Mark low-confidence diagnoses with <!-- LOW_CONFIDENCE -->. Never patch agents/self-correction.md or agents/correction-reviewer.md."
+  }
+}
